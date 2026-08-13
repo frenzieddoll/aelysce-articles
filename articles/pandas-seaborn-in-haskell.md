@@ -472,7 +472,7 @@ plt.title("Palmer penguins")
 plt.xlabel("flipper length (mm)")
 plt.ylabel("body mass (g)")
 plt.tight_layout()
-plt.savefig(out_dir / "py-01-scatter.png", dpi=96)
+plt.savefig(out_dir / "py-01-scatter.png", dpi=800 / 6.5)  # 幅 800px (figsize 6.5 inch)
 plt.close()
 
 # 5. 回帰を当てる
@@ -494,7 +494,7 @@ plt.title("flipper length -> body mass (OLS + 95% CI)")
 plt.xlabel("flipper length (mm)")
 plt.ylabel("body mass (g)")
 plt.tight_layout()
-plt.savefig(out_dir / "py-02-lm.png", dpi=96)
+plt.savefig(out_dir / "py-02-lm.png", dpi=800 / 6.5)  # 幅 800px (figsize 6.5 inch)
 plt.close()
 
 print(f"図を書き出しました: {out_dir}")
@@ -513,10 +513,14 @@ print(f"図を書き出しました: {out_dir}")
 --   統計   = statistics (Statistics.Sample / Statistics.Quantile / Statistics.Regression)
 --   作図   = Chart + Chart-diagrams backend
 --
---   本体 (code/Penguins.hs) と同じ数値・同じ図を出すことを確認するための対照実装。
---   記事に載せるコードはこのファイルから引用する。
+--   本体 (Penguins.hs) と同じ数値・同じ図を出す対照実装です。自作ライブラリを
+--   一切使わないので、Hackage の既存パッケージだけで閉じています。
 --
 --   引数は本体と同じ: [出力ディレクトリ] [CSV パス]。
+--
+--   使い方 (このディレクトリから):
+--     bash ../scripts/fetch-data.sh                        -- データが無ければ先に取得
+--     cabal run article-penguins-legacy -- figures ../data/penguins.csv
 module Main (main) where
 
 import           System.Environment              (getArgs)

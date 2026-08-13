@@ -44,7 +44,7 @@ plt.title("Palmer penguins")
 plt.xlabel("flipper length (mm)")
 plt.ylabel("body mass (g)")
 plt.tight_layout()
-plt.savefig(out_dir / "py-01-scatter.png", dpi=96)
+plt.savefig(out_dir / "py-01-scatter.png", dpi=800 / 6.5)  # 幅 800px (figsize 6.5 inch)
 plt.close()
 
 # 5. 回帰を当てる
@@ -66,7 +66,7 @@ plt.title("flipper length -> body mass (OLS + 95% CI)")
 plt.xlabel("flipper length (mm)")
 plt.ylabel("body mass (g)")
 plt.tight_layout()
-plt.savefig(out_dir / "py-02-lm.png", dpi=96)
+plt.savefig(out_dir / "py-02-lm.png", dpi=800 / 6.5)  # 幅 800px (figsize 6.5 inch)
 plt.close()
 
 print(f"図を書き出しました: {out_dir}")
