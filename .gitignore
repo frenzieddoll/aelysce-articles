@@ -1,0 +1,13 @@
+# データは同梱しない (examples/*/scripts/fetch-data.sh が取得する)
+data/
+
+# cabal のビルド生成物
+dist-newstyle/
+*.hi
+*.o
+
+# 記事コードを走らせた出力
+figures/
+
+# Python
+__pycache__/

@@ -1,0 +1,35 @@
+cabal-version:      3.0
+name:               article-penguins-public
+version:            0.1.0.0
+synopsis:           記事「pandas + seaborn の定番分析を Haskell でやってみる」のコード
+license:            BSD-3-Clause
+author:             Aelysce Project (Toshiaki Honda)
+maintainer:         frenzieddoll@gmail.com
+copyright:          2026 Aelysce Project (Toshiaki Honda)
+build-type:         Simple
+
+-- | Palmer penguins を読み込み、要約統計・散布図・線形回帰・回帰直線つき散布図を
+--   出します。データは同梱していないので、先に scripts/fetch-data.sh を走らせるか
+--   run.sh を使ってください。
+executable article-penguins-public
+  main-is:          Penguins.hs
+  hs-source-dirs:   .
+  build-depends:    base           >= 4.17 && < 5
+                  , directory
+                  , filepath
+                  , vector
+                  , hmatrix
+                  , dataframe      ^>= 2.3
+                  , hanalyze       ^>= 0.2
+                  , hanalyze-plot  ^>= 0.2
+                  -- umbrella の hgg は Graphics.Hgg 単一モジュールしか expose しない。
+                  -- 記事は Easy / Frame / Backend.SVG を個別に import しているので、
+                  -- 実体を持つ package を直接引く (hgg.cabal の description が
+                  -- 「umbrella は便利機能であって必須ではない」と明記している)。
+                  , hgg-core       ^>= 0.2
+                  , hgg-frame      ^>= 0.2
+                  , hgg-svg        ^>= 0.2
+                  , hgg-dataframe  ^>= 0.2
+  default-language: Haskell2010
+  default-extensions: OverloadedStrings
+  ghc-options:      -O0
