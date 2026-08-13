@@ -10,7 +10,7 @@
 | `article-penguins-public.cabal` | 依存の定義 |
 | `scripts/fetch-data.sh` | データの取得 (下記) |
 | `run.sh` | データ取得 → Haskell → Python を通しで実行 |
-| [`legacy/`](legacy) | 記事の「おまけ」— 自作ライブラリを使わずに同じことを書いた版 (cassava + statistics + Chart) |
+| `legacy/` | 記事の「おまけ」— 自作ライブラリを使わずに同じことを書いた版 (下記) |
 
 ## 動かす
 
@@ -55,3 +55,23 @@ Python 側は任意です。動かすなら `pandas` / `seaborn` / `statsmodels`
 ```
 
 Python 側 (statsmodels) も同じ値になります。
+
+## おまけ — 自作ライブラリが無かった頃はどう書いたか
+
+`legacy/` は、`dataframe` も hanalyze も hgg も使わず、同じことを既存の Hackage
+パッケージだけで書いた対照実装です。CSV は
+[cassava](https://hackage.haskell.org/package/cassava)、統計は
+[statistics](https://hackage.haskell.org/package/statistics)、作図は
+[Chart](https://hackage.haskell.org/package/Chart) +
+[Chart-diagrams](https://hackage.haskell.org/package/Chart-diagrams)。
+**出力される数値は本体と一致します。**
+
+データは 1 つ上の階層と共有します。
+
+```bash
+bash scripts/fetch-data.sh          # まだ取得していなければ
+cd legacy
+cabal run article-penguins-legacy -- figures ../data/penguins.csv
+```
+
+`legacy/figures/` に `legacy-01-scatter.svg` と `legacy-02-lm.svg` が出ます。

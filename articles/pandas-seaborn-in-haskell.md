@@ -1,11 +1,3 @@
----
-title: "pandas + seaborn の定番分析を Haskell でやってみる"
-emoji: "🐧"
-type: "tech"
-topics: ["haskell", "データ分析", "pandas", "seaborn", "統計"]
-published: false
----
-
 # pandas + seaborn の定番分析を Haskell でやってみる
 
 「Haskell でデータ分析」と聞くと、行列を自分で組んで、プロットは R か Python に投げて……という
@@ -18,7 +10,7 @@ seaborn + statsmodels と並べて書いてみます。
 
 最終的にこうなります。
 
-![回帰直線つき散布図](/images/pandas-seaborn-in-haskell/02-lm.png)
+![回帰直線つき散布図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/270858/930a88e8-b66d-42c2-b3a4-9b6c55eb4089.png)
 
 ## 使うもの
 
@@ -154,7 +146,7 @@ import seaborn as sns
 sns.scatterplot(data=df, x="flipper_length_mm", y="body_mass_g", hue="species")
 ```
 
-![seaborn の散布図](/images/pandas-seaborn-in-haskell/py-01-scatter.png)
+![seaborn の散布図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/270858/058537d5-4b7d-4092-b9a2-112b14d83d7a.png)
 
 Haskell — 図そのもの (散布図と軸ラベル) は後でも使うので、先に束ねておきます。
 
@@ -175,7 +167,7 @@ saveSVGBound "01-scatter.svg" $
   df |>> scatterBase <> title "Palmer penguins"
 ```
 
-![hgg の散布図](/images/pandas-seaborn-in-haskell/01-scatter.png)
+![hgg の散布図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/270858/d42ccbd0-bd06-4876-b5cf-c102bcece38c.png)
 
 凡例の位置や既定色こそ違いますが、同じ図です。読み方は 2 つだけです。
 
@@ -229,7 +221,7 @@ sns.regplot(data=df, x="flipper_length_mm", y="body_mass_g",
             scatter=False, color="C0")
 ```
 
-![seaborn の回帰直線つき散布図](/images/pandas-seaborn-in-haskell/py-02-lm.png)
+![seaborn の回帰直線つき散布図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/270858/8edd4c0b-4455-4dc3-980d-87d14a6f5cb5.png)
 
 Haskell — 図は `<>` で足していくだけなので、**さっき束ねた `scatterBase` に `toPlot fit` を
 1 つ足すだけ**です (`VisualSpec` は Monoid なので、こうして部品として持ち回せます)。
@@ -240,7 +232,7 @@ saveSVGBound "02-lm.svg" $
       <> title "flipper length -> body mass (LM + 95% CI)"
 ```
 
-![hgg の回帰直線つき散布図](/images/pandas-seaborn-in-haskell/02-lm.png)
+![hgg の回帰直線つき散布図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/270858/930a88e8-b66d-42c2-b3a4-9b6c55eb4089.png)
 
 `toPlot` は「fit 済みモデルを図の部品に変える」関数です。**帯 (95% 信頼区間) は統計側が計算した
 値**で、作図ライブラリが目分量で描いているわけではありません。`lm` を GLM や GAM に替えれば、
@@ -299,7 +291,7 @@ saveSVGBound "02-lm.svg" $
 
 図もちゃんと出ます。
 
-![Chart 版の回帰直線つき散布図](/images/pandas-seaborn-in-haskell/legacy-02-lm.png)
+![Chart 版の回帰直線つき散布図](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/270858/5f6c58e1-02c7-4f90-ac6a-778f5276d220.png)
 
 違うのは書く量です。実質行数で **45 行 → 約 110 行**。増えた分の中身はこうでした。
 
@@ -331,9 +323,10 @@ intercept が末尾です (`coefs U.! 1` が切片)。
 
 ## 付録: コード全文
 
+<!-- BEGIN: code-appendix -->
 
 <details>
-<summary>Haskell (本文) — <code>code/Penguins.hs</code></summary>
+<summary>Haskell (本文) — <code>Penguins.hs</code></summary>
 
 ```haskell
 -- | 記事 I-1 「pandas + seaborn でやる定番分析を Haskell でやってみる」の
@@ -423,7 +416,7 @@ main = do
 </details>
 
 <details>
-<summary>Python (対比用) — <code>code/penguins.py</code></summary>
+<summary>Python (対比用) — <code>penguins.py</code></summary>
 
 ```python
 """記事 I-1 の Python 側 (pandas + seaborn + statsmodels) 参照実装。
@@ -503,7 +496,7 @@ print(f"図を書き出しました: {out_dir}")
 </details>
 
 <details>
-<summary>Haskell (legacy: cassava + statistics + Chart) — <code>code-legacy/Legacy.hs</code></summary>
+<summary>Haskell (legacy: cassava + statistics + Chart) — <code>legacy/Legacy.hs</code></summary>
 
 ```haskell
 {-# LANGUAGE OverloadedStrings #-}
@@ -675,6 +668,7 @@ fillBetween title vs = liftEC $ do
 
 </details>
 
+<!-- END: code-appendix -->
 
 この記事のコード・図・数値はすべて実際に走らせた結果です。手打ちした数値はありません。
 
