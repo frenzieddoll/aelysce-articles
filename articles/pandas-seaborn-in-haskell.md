@@ -674,7 +674,7 @@ fillBetween title vs = liftEC $ do
 
 この記事のコード・図・数値はすべて実際に走らせた結果です。手打ちした数値はありません。
 
-動かせるコード一式 (Haskell / Python 両方) はこちらにあります。
+記事に出てきたコードは、そのまま動く形で置いてあります (本文・対比用の Python・おまけの版すべて)。
 
 - [examples/pandas-seaborn-in-haskell](https://github.com/frenzieddoll/aelysce-articles/tree/main/examples/pandas-seaborn-in-haskell)
 

@@ -10,6 +10,7 @@
 | `article-penguins-public.cabal` | 依存の定義 |
 | `scripts/fetch-data.sh` | データの取得 (下記) |
 | `run.sh` | データ取得 → Haskell → Python を通しで実行 |
+| [`legacy/`](legacy) | 記事の「おまけ」— 自作ライブラリを使わずに同じことを書いた版 (cassava + statistics + Chart) |
 
 ## 動かす
 

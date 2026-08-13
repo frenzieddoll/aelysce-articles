@@ -1,0 +1,29 @@
+cabal-version:      3.0
+name:               article-penguins-legacy
+version:            0.1.0.0
+synopsis:           記事の付録 — dataframe / hgg / hanalyze を使わずに書いた同等実装
+license:            BSD-3-Clause
+author:             Aelysce Project (Toshiaki Honda)
+maintainer:         frenzieddoll@gmail.com
+copyright:          2026 Aelysce Project (Toshiaki Honda)
+category:           Graphics
+build-type:         Simple
+
+-- | 「自作ライブラリが無かった頃はどう書いたか」を示すための対照実装。
+--   CSV = cassava / 統計 = statistics / 作図 = Chart (+ diagrams backend)。
+--   本体 (article-penguins) と同じ数値・同じ図を出すことを確認する。
+executable article-penguins-legacy
+  main-is:          Legacy.hs
+  hs-source-dirs:   .
+  build-depends:    base           >= 4.17 && < 5
+                  , directory
+                  , filepath
+                  , bytestring
+                  , text
+                  , vector
+                  , cassava        >= 0.5  && < 0.6
+                  , statistics     >= 0.16 && < 0.17
+                  , Chart          >= 1.9  && < 1.10
+                  , Chart-diagrams >= 1.9  && < 1.10
+  default-language: Haskell2010
+  ghc-options:      -O0
