@@ -47,7 +47,8 @@ examples/   記事のコード一式 (そのままビルドして走ります)
 
 ## このリポジトリについて
 
-内容は別のリポジトリから生成して同期しています。記事の誤りやコードの不具合を
-見つけた場合は [Issue](https://github.com/frenzieddoll/aelysce-articles/issues) で
-教えていただけると助かります (Pull Request は同期で上書きされてしまうため、
+記事本文 (`articles/`)・図 (`images/`)・コード (`examples/`) は、執筆に使っている
+別のリポジトリから同期しています。記事の誤りやコードの不具合を見つけた場合は
+[Issue](https://github.com/frenzieddoll/aelysce-articles/issues) で教えていただけると
+助かります (これらのファイルへの Pull Request は同期で上書きされてしまうため、
 Issue の方が確実です)。
